@@ -1,0 +1,80 @@
+.header {
+    height: 34vw;
+    margin: 30px auto;
+    background: url('/header.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+.header-contents {
+    position: absolute;
+    bottom: 5%; 
+    left: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5vw;
+    max-width: 40%;
+    z-index: 2; /* ensure it stays above overlay */
+    animation: fadeIn 2s ease-in-out;
+}
+
+.header-contents h2 {
+    font-size: clamp(28px, 4.5vw, 56px);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); 
+}
+
+.btn {
+    padding: 1vw 2.3vw;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #56ab2f, #a8e063); 
+    font-size: max(1vw, 14px);
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+}
+
+@media (max-width: 1050px) {
+    .header-contents {
+        max-width: 45%;
+    }
+}
+
+@media (max-width: 750px) {
+    .header-contents {
+        max-width: 65%;
+    }
+
+    .header-contents h2{
+        font-size: clamp(20px, 4.5vw, 56px);
+    }
+
+    .header-contents p{
+        display: none;
+    }
+
+    .btn{
+        padding: 1vw 3vw;
+    }
+}
